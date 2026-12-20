@@ -18,6 +18,7 @@
 
 /* Begin PBXFileReference section */
 		13FE6ADD9743C6164951E72B /* ChibiDemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChibiDemoApp.swift; sourceTree = "<group>"; };
+		2A0347BFC4ABEC32CE805285 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		52C36011AB10BAEBD173763E /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speaker.swift; sourceTree = "<group>"; };
 		579FDA9D4B77CBB88CE8D5AC /* ChibiDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ChibiDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7AF3492C9FE9CE61F51F3A37 /* chibi-yomi-int4.gguf */ = {isa = PBXFileReference; path = "chibi-yomi-int4.gguf"; sourceTree = "<group>"; };
@@ -70,6 +71,7 @@
 			isa = PBXGroup;
 			children = (
 				214034BAAEEBCAF22A273170 /* chibi-tts */,
+				FB51C803346D7768E0ACA87D /* Config */,
 				0C38DC91B3D908E91FF72564 /* Sources */,
 				C8C4239D3FBB60F53446A633 /* Frameworks */,
 				2D0D4AACAC2B8B4CDF26FE81 /* Products */,
@@ -92,6 +94,14 @@
 				D034A8F6E8F47855AD4F99CF /* ChibiFFI.xcframework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		FB51C803346D7768E0ACA87D /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				2A0347BFC4ABEC32CE805285 /* Base.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -178,6 +188,7 @@
 /* Begin XCBuildConfiguration section */
 		28D7F40779D4144FF0E47F2E /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2A0347BFC4ABEC32CE805285 /* Base.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -260,6 +271,7 @@
 		};
 		6AA6FD3BC2388C345860D54C /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2A0347BFC4ABEC32CE805285 /* Base.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";

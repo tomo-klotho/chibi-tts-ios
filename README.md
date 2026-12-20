@@ -18,7 +18,7 @@ bash build-xcframework.sh   # build/ChibiFFI.xcframework
 cd ios && xcodegen generate # ChibiDemo.xcodeproj（コミット済みのものを使ってもよい）
 ```
 
-Xcode で `ios/ChibiDemo.xcodeproj` を開き、Signing の Team を自分のものにして実行する。
+実機で動かすには署名チームが要る。`ios/Config/Local.xcconfig`（git の対象外）に `DEVELOPMENT_TEAM = <チームID>` と書くか、Xcode の Signing & Capabilities で選ぶ。
 
 ## C API
 

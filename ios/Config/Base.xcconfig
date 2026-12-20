@@ -1,0 +1,5 @@
+// Settings shared by everyone. The signing team is not kept in the repository: put it in Local.xcconfig
+// (ignored by git) next to this file, e.g.
+//   DEVELOPMENT_TEAM = ABCDE12345
+// or choose it in Xcode under Signing & Capabilities.
+#include? "Local.xcconfig"

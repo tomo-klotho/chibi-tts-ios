@@ -9,3 +9,7 @@
 xcuserdata/
 *.xcuserstate
 .DS_Store
+# Local notes, not shared
+/chibi-tts-ios-handoff.md
+# Signing team of this Mac (see ios/Config/Base.xcconfig)
+/ios/Config/Local.xcconfig

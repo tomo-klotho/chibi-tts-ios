@@ -19,6 +19,9 @@ targets:
     dependencies:
       - framework: ../build/ChibiFFI.xcframework
         embed: false
+    configFiles:
+      Debug: Config/Base.xcconfig
+      Release: Config/Base.xcconfig
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.chibi.ChibiDemo
