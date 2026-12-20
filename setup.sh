@@ -22,7 +22,7 @@ fetch() { # url sha256 out
   [ -f "$3" ] || curl -fL --retry 3 -o "$3" "$1"
   echo "$2  $3" | shasum -a 256 -c -
 }
-fetch "https://huggingface.co/simulacra-inc/chibi-tts/resolve/dbf18c4be44f3f77beb3187d861aacb60336462f/chibi-runtime/chibi-tts-int4.gguf" \
+fetch "https://huggingface.co/simulacra-inc/chibi-tts/resolve/f1d97065f3bd87586e2af41aef24e9acc8569c95/chibi-runtime/chibi-tts-int4.gguf" \
       1679d028b8a70e3fe5838b1b96be94ec3f97dd375dfd7122b038b9cdd1004fe2 models/chibi-tts-int4.gguf
 fetch "https://huggingface.co/simulacra-inc/chibi-yomi/resolve/d76d99c3c193db5bdd3086cb1723e80fb70749fd/chibi-runtime/chibi-yomi-int4.gguf" \
       a3257c28c7c8666c9918bcd59e9865098d94382af58bb515198816bade85a873 models/chibi-yomi-int4.gguf
