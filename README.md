@@ -1,5 +1,9 @@
 # chibi-tts-ios
 
+> **非公式のラッパーです。** chibi-tts / chibi-yomi / chibi-runtime の作者（simulacra-inc、Sakasegawa）とは関係がなく、公認も受けていません。モデルと chibi-runtime についての問い合わせは、このリポジトリではなく元のプロジェクトへどうぞ。
+>
+> *Unofficial wrapper. Not affiliated with or endorsed by simulacra-inc or the authors of chibi-tts, chibi-yomi and chibi-runtime.*
+
 日本語の小型TTS [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts) を、ブラウザの外（iOSアプリなど）から使うためのラッパー。推論には [chibi-runtime](https://github.com/simulacra-inc/chibi-runtime) の Rust コードをそのまま使う（submodule、コミット固定）。
 
 - **`chibi-ffi/`**: chibi-tts と chibi-yomi を1つのライブラリにまとめ、「テキスト→24 kHzの音声」を C ABI（[`include/chibi.h`](chibi-ffi/include/chibi.h)）で提供する。プラットフォームには依存しない。
