@@ -1,0 +1,31 @@
+name: ChibiDemo
+options:
+  bundleIdPrefix: com.example.chibi
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+targets:
+  ChibiDemo:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: ../models/chibi-tts-int4.gguf
+        buildPhase: resources
+      - path: ../models/chibi-yomi-int4.gguf
+        buildPhase: resources
+      - path: ../models/words.tsv
+        buildPhase: resources
+    dependencies:
+      - framework: ../build/ChibiFFI.xcframework
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.chibi.ChibiDemo
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: ChibiTTS
+        SWIFT_VERSION: "6.0"
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"

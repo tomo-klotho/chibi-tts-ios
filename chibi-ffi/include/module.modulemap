@@ -1,0 +1,5 @@
+module ChibiFFI {
+    header "chibi.h"
+    link "chibi_ffi"
+    export *
+}

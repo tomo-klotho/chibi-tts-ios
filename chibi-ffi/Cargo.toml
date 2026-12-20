@@ -1,0 +1,26 @@
+[package]
+name = "chibi-ffi"
+description = "chibi-tts and chibi-yomi behind a C ABI, for iOS and other native apps"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "chibi_ffi"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+chibi-core = { path = "../chibi-runtime/crates/core" }
+chibi-tts = { path = "../chibi-runtime/crates/tts" }
+chibi-yomi = { path = "../chibi-runtime/crates/yomi" }
+unicode-normalization = "0.1"
+unicode-properties = { version = "0.1", default-features = false, features = ["general-category"] }
+
+[dev-dependencies]
+serde_json = "1"
+
+# The same as chibi-runtime's workspace, which a crate outside it does not inherit.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

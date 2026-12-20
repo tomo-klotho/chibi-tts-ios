@@ -1,0 +1,17 @@
+chibi-tts-ios
+Copyright 2026 the chibi-tts-ios authors. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository wraps chibi-runtime, chibi-tts and chibi-yomi by simulacra-inc.
+
+chibi-runtime (https://github.com/simulacra-inc/chibi-runtime), included as the git submodule chibi-runtime/,
+Copyright 2026 Sakasegawa, licensed under the Apache License, Version 2.0 (see chibi-runtime/LICENSE).
+
+chibi-ffi/src/frontend.rs is a port of chibi-runtime's js/frontend.js, and chibi-ffi/src/lib.rs follows its
+js/tts.mjs and crates/*/src/web.rs.
+
+The models (chibi-tts and chibi-yomi, downloaded by setup.sh from huggingface.co/simulacra-inc) are licensed under
+the Apache License, Version 2.0, Copyright 2026 Sakasegawa.
+
+Rust crates linked into the library, besides chibi-runtime's:
+- unicode-normalization, unicode-properties: (MIT OR Apache-2.0) AND Unicode-3.0
+- tinyvec: Zlib OR Apache-2.0 OR MIT

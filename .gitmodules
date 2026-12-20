@@ -1,0 +1,3 @@
+[submodule "chibi-runtime"]
+	path = chibi-runtime
+	url = https://github.com/simulacra-inc/chibi-runtime.git

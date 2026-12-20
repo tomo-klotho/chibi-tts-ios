@@ -1,0 +1,374 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5018E586A3B84A66BBC4568F /* chibi-tts-int4.gguf in Resources */ = {isa = PBXBuildFile; fileRef = CBD4AAF816CDD8B90127E549 /* chibi-tts-int4.gguf */; };
+		5F46530E5484D5A3547FC156 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C36011AB10BAEBD173763E /* Speaker.swift */; };
+		7D11FF6BD48B0D95524CAB99 /* chibi-yomi-int4.gguf in Resources */ = {isa = PBXBuildFile; fileRef = 7AF3492C9FE9CE61F51F3A37 /* chibi-yomi-int4.gguf */; };
+		A561DD087D8AEF1DF1420DFA /* ChibiFFI.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = D034A8F6E8F47855AD4F99CF /* ChibiFFI.xcframework */; };
+		B8993007BA41AD2703E36078 /* words.tsv in Resources */ = {isa = PBXBuildFile; fileRef = BA7F32A7DF93F03D034729C7 /* words.tsv */; };
+		C5DA42A97CCDAB038CB72C6D /* ChibiDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FE6ADD9743C6164951E72B /* ChibiDemoApp.swift */; };
+		FEE0CE7A7AF3D9FB7DF83229 /* ChibiTTS.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D026457A644B20F60F6FE2 /* ChibiTTS.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		13FE6ADD9743C6164951E72B /* ChibiDemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChibiDemoApp.swift; sourceTree = "<group>"; };
+		52C36011AB10BAEBD173763E /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speaker.swift; sourceTree = "<group>"; };
+		579FDA9D4B77CBB88CE8D5AC /* ChibiDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ChibiDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7AF3492C9FE9CE61F51F3A37 /* chibi-yomi-int4.gguf */ = {isa = PBXFileReference; path = "chibi-yomi-int4.gguf"; sourceTree = "<group>"; };
+		A7D026457A644B20F60F6FE2 /* ChibiTTS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChibiTTS.swift; sourceTree = "<group>"; };
+		BA7F32A7DF93F03D034729C7 /* words.tsv */ = {isa = PBXFileReference; path = words.tsv; sourceTree = "<group>"; };
+		CBD4AAF816CDD8B90127E549 /* chibi-tts-int4.gguf */ = {isa = PBXFileReference; path = "chibi-tts-int4.gguf"; sourceTree = "<group>"; };
+		D034A8F6E8F47855AD4F99CF /* ChibiFFI.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = ChibiFFI.xcframework; path = ../build/ChibiFFI.xcframework; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C242D0493FAA2C7E08495189 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A561DD087D8AEF1DF1420DFA /* ChibiFFI.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0C38DC91B3D908E91FF72564 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				13FE6ADD9743C6164951E72B /* ChibiDemoApp.swift */,
+				A7D026457A644B20F60F6FE2 /* ChibiTTS.swift */,
+				52C36011AB10BAEBD173763E /* Speaker.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		214034BAAEEBCAF22A273170 /* chibi-tts */ = {
+			isa = PBXGroup;
+			children = (
+				AA98F076D405979E3D8673D1 /* models */,
+			);
+			name = "chibi-tts";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		2D0D4AACAC2B8B4CDF26FE81 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				579FDA9D4B77CBB88CE8D5AC /* ChibiDemo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		95A5A79A0F51D8A44E7F9FEB = {
+			isa = PBXGroup;
+			children = (
+				214034BAAEEBCAF22A273170 /* chibi-tts */,
+				0C38DC91B3D908E91FF72564 /* Sources */,
+				C8C4239D3FBB60F53446A633 /* Frameworks */,
+				2D0D4AACAC2B8B4CDF26FE81 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA98F076D405979E3D8673D1 /* models */ = {
+			isa = PBXGroup;
+			children = (
+				CBD4AAF816CDD8B90127E549 /* chibi-tts-int4.gguf */,
+				7AF3492C9FE9CE61F51F3A37 /* chibi-yomi-int4.gguf */,
+				BA7F32A7DF93F03D034729C7 /* words.tsv */,
+			);
+			path = models;
+			sourceTree = "<group>";
+		};
+		C8C4239D3FBB60F53446A633 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D034A8F6E8F47855AD4F99CF /* ChibiFFI.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FB609BF7C2175DAA9662B261 /* ChibiDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 33B2FBA610D7A142B7495884 /* Build configuration list for PBXNativeTarget "ChibiDemo" */;
+			buildPhases = (
+				0B00ACCAB70070FF70922569 /* Sources */,
+				800E1FF8569EADF5B2B992C5 /* Resources */,
+				C242D0493FAA2C7E08495189 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChibiDemo;
+			packageProductDependencies = (
+			);
+			productName = ChibiDemo;
+			productReference = 579FDA9D4B77CBB88CE8D5AC /* ChibiDemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5D17F0DB766C18141C618885 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					FB609BF7C2175DAA9662B261 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = BAD1627D8765AE7ED7D6E8CF /* Build configuration list for PBXProject "ChibiDemo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 95A5A79A0F51D8A44E7F9FEB;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2D0D4AACAC2B8B4CDF26FE81 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FB609BF7C2175DAA9662B261 /* ChibiDemo */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		800E1FF8569EADF5B2B992C5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5018E586A3B84A66BBC4568F /* chibi-tts-int4.gguf in Resources */,
+				7D11FF6BD48B0D95524CAB99 /* chibi-yomi-int4.gguf in Resources */,
+				B8993007BA41AD2703E36078 /* words.tsv in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0B00ACCAB70070FF70922569 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C5DA42A97CCDAB038CB72C6D /* ChibiDemoApp.swift in Sources */,
+				FEE0CE7A7AF3D9FB7DF83229 /* ChibiTTS.swift in Sources */,
+				5F46530E5484D5A3547FC156 /* Speaker.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		28D7F40779D4144FF0E47F2E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"../build\"",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ChibiTTS;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.chibi.ChibiDemo;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		42E089DAF4B05A4A70A19D7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6AA6FD3BC2388C345860D54C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"../build\"",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ChibiTTS;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.chibi.ChibiDemo;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		980EC574F5D12963531850F0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		33B2FBA610D7A142B7495884 /* Build configuration list for PBXNativeTarget "ChibiDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6AA6FD3BC2388C345860D54C /* Debug */,
+				28D7F40779D4144FF0E47F2E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BAD1627D8765AE7ED7D6E8CF /* Build configuration list for PBXProject "ChibiDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				980EC574F5D12963531850F0 /* Debug */,
+				42E089DAF4B05A4A70A19D7E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5D17F0DB766C18141C618885 /* Project object */;
+}

@@ -1,0 +1,11 @@
+# Built
+/build/
+/chibi-ffi/target/
+/ios/build/
+/samples/
+# Downloaded by setup.sh (about 10 MB, checked by SHA-256)
+/models/
+# Xcode and macOS
+xcuserdata/
+*.xcuserstate
+.DS_Store
