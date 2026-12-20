@@ -4,7 +4,7 @@
 >
 > *Unofficial wrapper. Not affiliated with or endorsed by simulacra-inc or the authors of chibi-tts, chibi-yomi and chibi-runtime.*
 
-日本語の小型TTS [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts) を、ブラウザの外（iOSアプリなど）から使うためのラッパー。推論には [chibi-runtime](https://github.com/simulacra-inc/chibi-runtime) の Rust コードを使う（submodule、コミット固定）。このブランチの submodule は、0.2.0 に整数の積の SDOT 版（aarch64）を足した[フォーク](https://github.com/tomo-klotho/chibi-runtime/tree/neon-dotprod)を指す。出力は本家とビット単位で同じで、iPhone 14 では yamato が 16 倍速から 33 倍速になった。
+日本語の小型TTS [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts) を、ブラウザの外（iOSアプリなど）から使うためのラッパー。推論には [chibi-runtime](https://github.com/simulacra-inc/chibi-runtime) の Rust コードを使う（submodule、コミット固定）。submodule は、chibi-runtime 0.2.0 に整数の積の SDOT 版（aarch64）を足した[フォーク](https://github.com/tomo-klotho/chibi-runtime/tree/neon-dotprod)を指す。出力は本家とビット単位で同じで、iPhone 14 では yamato が 16 倍速から 33 倍速になった。
 
 - **`chibi-ffi/`**: chibi-tts と chibi-yomi を1つのライブラリにまとめ、「テキスト→24 kHzの音声」を C ABI（[`include/chibi.h`](chibi-ffi/include/chibi.h)）で提供する。プラットフォームには依存しない。
   - JS にしかなかったフロントエンド（読みから音素への変換、無声化、文分割）は Rust に移植した。結果は JS 版と一致することを確認済み。
