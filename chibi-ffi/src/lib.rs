@@ -24,6 +24,8 @@ pub struct Layer {
     pub symbols: Vec<String>,
     pub pitch: Vec<u8>,
     pub error: Option<String>,
+    /// The sentence is longer than chibi-yomi reads; shorter pieces of it can be read.
+    pub too_long: bool,
 }
 
 /// One call of the voice model: a sentence, or a piece of one too long for the model.
@@ -56,10 +58,10 @@ impl Engine {
         let voice = Voice::new(&tts_file).map_err(|e| format!("chibi-tts: {e}"))?;
         let yomi_file = chibi_core::gguf::read(leak(yomi)).map_err(|e| format!("chibi-yomi: {e}"))?;
         let yomi = Yomi::new(&yomi_file).map_err(|e| format!("chibi-yomi: {e}"))?;
-        let mut dictionary = Words::default();
-        if let Some(tsv) = words {
-            dictionary.load(tsv).map_err(|e| format!("words.tsv: {e}"))?;
-        }
+        let dictionary = match words {
+            Some(tsv) => Words::parse(&tsv.nfkc().collect::<String>()).map_err(|e| format!("words.tsv: {e}"))?,
+            None => Words::default(),
+        };
         let frontend = Frontend::new(&voice.config.symbols);
         Ok(Engine { voice, yomi, words: dictionary, frontend })
     }
@@ -92,20 +94,24 @@ impl Engine {
 
     /// chibi-yomi's Reader.read_layer1 of a sentence in NFKC.
     pub fn read_layer1(&self, text: &str) -> Layer {
-        let text = self.words.substitute(text);
-        match self.yomi.read(&text) {
+        let (text, spans) = self.words.find(text, &Words::default());
+        match self.yomi.read(&text, &spans) {
             Ok(out) => match layer1(&text, &out.tokens, &out.long) {
-                Ok(l) => Layer { tokens: out.tokens, symbols: l.symbols, pitch: l.pitch, error: None },
-                Err(e) => Layer { tokens: out.tokens, symbols: vec![], pitch: vec![], error: Some(e) },
+                Ok(l) => Layer { tokens: out.tokens, symbols: l.symbols, pitch: l.pitch, error: None, too_long: false },
+                Err(e) => Layer { tokens: out.tokens, symbols: vec![], pitch: vec![], error: Some(e), too_long: false },
             },
-            Err(e) => Layer { tokens: String::new(), symbols: vec![], pitch: vec![], error: Some(e) },
+            Err(e) => Layer { tokens: String::new(), symbols: vec![], pitch: vec![], error: Some(e), too_long: true },
         }
     }
 
-    /// js/tts.mjs Speaker.utterances: one, or more where the sentence has more phonemes than the model takes.
+    /// js/tts.mjs Speaker.utterances: one, or more where the sentence is longer than the reader or the
+    /// voice model takes.
     pub fn utterances(&self, sentence: &str) -> Result<Vec<Utterance>, String> {
         let normalized: String = sentence.nfkc().collect();
         let layer = self.read_layer1(js_trim(&normalized));
+        if layer.too_long {
+            return self.pieces(sentence);
+        }
         if layer.symbols.is_empty() {
             return Ok(vec![]);
         }
@@ -117,8 +123,17 @@ impl Engine {
             let text = result.symbols.iter().zip(&result.stress).map(|(s, &p)| format!("{s}{}", PITCH[p])).collect::<Vec<_>>().join(" ");
             return Ok(vec![Utterance { sentence: sentence.to_string(), ids: result.ids, stress: result.stress, text }]);
         }
+        self.pieces(sentence)
+    }
+
+    /// The utterances of a sentence that is too long as it is, in smaller pieces.
+    fn pieces(&self, sentence: &str) -> Result<Vec<Utterance>, String> {
+        let parts = shorter(sentence);
+        if parts.is_empty() {
+            return Err(format!("too long to speak, and too short to split: {sentence}"));
+        }
         let mut out = Vec::new();
-        for part in shorter(sentence) {
+        for part in parts {
             out.extend(self.utterances(&part)?);
         }
         Ok(out)
@@ -140,7 +155,7 @@ impl Engine {
             return Err(format!("no voice {voice}; there are {count}"));
         }
         let options = Options { voice, speed, pitch_shift: 0.0, pitch_range: 1.0, seed: 0 };
-        Ok(self.voice.synthesize(&utterance.ids, &utterance.stress, &options, None, None)?.audio)
+        Ok(self.voice.synthesize(&utterance.ids, &utterance.stress, &options, None, None, Ok::<_, String>)?.audio)
     }
 
     /// js/tts.mjs Speaker.speak: text -> audio at `sample_rate`, its peak kept under 0.99.

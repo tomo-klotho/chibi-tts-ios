@@ -20,7 +20,7 @@ fn main() {
     let mut best = f64::MAX;
     for run in 0..5 {
         let t = Instant::now();
-        let out = model.synthesize(&ids, &stress, &options, None, None).expect("synthesize");
+        let out = model.synthesize(&ids, &stress, &options, None, None, Ok::<_, String>).expect("synthesize");
         let secs = t.elapsed().as_secs_f64();
         let audio = out.audio.len() as f64 / rate as f64;
         println!("run {run}: {audio:.2} s of audio in {secs:.3} s = {:.1}x realtime", audio / secs);

@@ -14,15 +14,14 @@ fn record(engine: &Engine, piece: &str, layers: &mut BTreeMap<String, Value>) {
     let normalized: String = piece.nfkc().collect();
     let key = js_trim(&normalized).to_string();
     let layer = engine.read_layer1(&key);
-    layers.insert(key, json!({"symbols": layer.symbols, "pitch": layer.pitch, "error": layer.error}));
-    if layer.symbols.is_empty() {
-        return;
-    }
-    if let Some(input) = engine.frontend.from_layer1(&layer.symbols, &layer.pitch, engine.pitch_values()) {
-        if input.ids.len() + 12 > engine.max_tokens() {
-            for part in shorter(piece) {
-                record(engine, &part, layers);
-            }
+    layers.insert(key, json!({"symbols": layer.symbols, "pitch": layer.pitch, "error": layer.error, "too_long": layer.too_long}));
+    let split = layer.too_long
+        || !layer.symbols.is_empty()
+            && engine.frontend.from_layer1(&layer.symbols, &layer.pitch, engine.pitch_values())
+                .is_some_and(|input| input.ids.len() + 12 > engine.max_tokens());
+    if split {
+        for part in shorter(piece) {
+            record(engine, &part, layers);
         }
     }
 }

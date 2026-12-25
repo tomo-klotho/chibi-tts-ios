@@ -21,7 +21,7 @@
 読み（chibi-yomi）と音声合成（chibi-tts）は、[chibi-runtime](https://github.com/simulacra-inc/chibi-runtime) の Rust コードで動く。本家はブラウザ（WebAssembly）向けなので、次の2つをこのリポジトリで足している。
 
 - **フロントエンドの移植**: 本家では JavaScript にしかない、読みから音素への変換・無声化・文の分割を Rust に移した。結果が JS 版と一致することを確かめている。
-- **ARM 向けの高速化**: chibi-runtime 0.2.0 の整数の積は、ブラウザ以外ではスカラーで動くため iPhone で遅かった。NEON の内積命令（SDOT）で計算する版を[フォーク](https://github.com/tomo-klotho/chibi-runtime/tree/neon-dotprod)に足し、submodule はそのフォークを指している。出力は本家とビット単位で同じ。SDOT のない A12（iPhone XS / XR）では、実行時に判定してスカラー版で動く。
+- **ARM 向けの高速化**: chibi-runtime の整数の積（0.2.0 以降）は、ブラウザ以外ではスカラーで動くため iPhone で遅かった。NEON の内積命令（SDOT）で計算する版を[フォーク](https://github.com/tomo-klotho/chibi-runtime/tree/neon-dotprod)に足し、submodule はそのフォーク（本家 0.6.0 を取り込み済み）を指している。出力は本家とビット単位で同じ。SDOT のない A12（iPhone XS / XR）では、実行時に判定してスカラー版で動く。
 
 ```
 Swift（ChibiTTS.swift）
@@ -69,7 +69,8 @@ let samples = try tts.speak("今日はいい天気ですね。", voice: 0, speed
 
 - 1つの `ChibiTTS` を同時に複数のスレッドから呼ばないこと。デモでは actor（`Speaker`）にまとめている。
 - 合成は呼び出したスレッドで最後まで走る。長い文章は、文ごとに分けて合成しながら再生すると最初の音が早く出る。
-- chibi-yomi が読めない文は、JS 版と同じく黙って飛ばされる。
+- chibi-yomi が一度に読めるのは 512 文字まで。それより長い文は、読点などで自動的に分けて読む。
+- 記号だけなど、読むもののない文は、JS 版と同じく黙って飛ばされる。
 - モデルの読み込みは iPhone で 0.05 秒ほど。アプリの起動時に1回だけ行えばよい。
 
 ## C API
